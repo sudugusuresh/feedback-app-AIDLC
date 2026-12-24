@@ -58,13 +58,30 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
+- NEVER hardcode MySQL connection details (host, port, user, password, database name) in source code, committed configuration, tests, or documentation. (affirmed 2026-12-24)
+
+- NEVER commit a `.env` file to the repository. (affirmed 2026-12-24)
+
+- NEVER let the React frontend access the database directly; it uses only the backend APIs. (affirmed 2026-12-24)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
 
+- ALWAYS read the MySQL connection details from a `.env` file that is excluded from version control. (affirmed 2026-12-24)
+
+- ALWAYS ask the person for the MySQL connection details when they are first needed, rather than inventing or assuming values. (affirmed 2026-12-24)
+
+- ALWAYS configure CORS on the FastAPI services so the React frontend can call the APIs. (affirmed 2026-12-24)
+
+- ALWAYS ship automated tests for each of the three units. (affirmed 2026-12-24)
+
+- ALWAYS document the steps to run every unit, and its tests, locally. (affirmed 2026-12-24)
+
 ## Corrections
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- ALWAYS apply a reviewer's suggested fixes only when they add no feature and change no scope; when a fix would add a feature or change scope, ask the person first. (learned 2026-12-24) <!-- cid:261224-product-feedback-app:user-stories:2dfd4ad7661bc9c635455d7e1b4266c89d7276a38a8083475c0bc0ae27bc9cb5 -->
