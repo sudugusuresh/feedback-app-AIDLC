@@ -1,0 +1,82 @@
+[
+  {
+    "input": "contact me at ravi@example.com",
+    "expected": "reject",
+    "reason": "An email address inside ordinary text"
+  },
+  {
+    "input": "RAVI@EXAMPLE.CO.IN",
+    "expected": "reject",
+    "reason": "Upper-case letters and a two-level domain still form an address"
+  },
+  {
+    "input": "(ravi.k+test@example.com)",
+    "expected": "reject",
+    "reason": "Brackets around the address do not matter"
+  },
+  {
+    "input": "ravi@my-site.com",
+    "expected": "reject",
+    "reason": "A hyphen in the domain is allowed"
+  },
+  {
+    "input": "ravi@site123.com",
+    "expected": "reject",
+    "reason": "Digits in the domain are allowed"
+  },
+  {
+    "input": "mail ravi@example.com.",
+    "expected": "reject",
+    "reason": "A full stop after the address does not matter: any matching part counts"
+  },
+  {
+    "input": "ravi@example.com,thanks",
+    "expected": "reject",
+    "reason": "Text after a comma does not matter: any matching part counts"
+  },
+  {
+    "input": "ravi@example.com1",
+    "expected": "reject",
+    "reason": "The part ravi@example.com matches; the digit after it does not matter"
+  },
+  {
+    "input": "ſravi@example.com",
+    "expected": "reject",
+    "reason": "The long s (U+017F) is not a letter, but ravi@example.com after it still matches"
+  },
+  {
+    "input": "meet @ 5pm",
+    "expected": "accept",
+    "reason": "An @ with spaces around it is not an address"
+  },
+  {
+    "input": "follow @brand",
+    "expected": "accept",
+    "reason": "Nothing comes before the @, so it is not an address"
+  },
+  {
+    "input": "ravi@localhost",
+    "expected": "accept",
+    "reason": "The domain has no dot"
+  },
+  {
+    "input": "ravi at example dot com",
+    "expected": "accept",
+    "reason": "Spelled out in words, so there is no @"
+  },
+  {
+    "input": "josé@exemplo.com",
+    "expected": "accept",
+    "reason": "The character just before the @ is é, which is not an English letter A to Z, so no part matches"
+  },
+  {
+    "input": "ſ@example.com",
+    "expected": "accept",
+    "reason": "The long s (U+017F) is not a letter, even though it folds to s"
+  },
+  {
+    "input": "ravi@example.KK",
+    "expected": "accept",
+    "reason": "The Kelvin sign (U+212A) is not a letter, even though it folds to k, so the part after the last dot has no letters"
+  }
+]

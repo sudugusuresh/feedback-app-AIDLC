@@ -1,0 +1,69 @@
+[
+  {
+    "input": "   ",
+    "expected": "reject",
+    "reason": "Only spaces: blank after trimming"
+  },
+  {
+    "input": "\t\r\n",
+    "expected": "reject",
+    "reason": "Only tab, carriage return and line feed: blank after trimming"
+  },
+  {
+    "input": "﻿",
+    "expected": "reject",
+    "reason": "Only U+FEFF (byte order mark), which is trimmed although it is not Unicode White_Space"
+  },
+  {
+    "input": "\u0085",
+    "expected": "reject",
+    "reason": "Only U+0085 (next line), which is Unicode White_Space"
+  },
+  {
+    "input": " ",
+    "expected": "reject",
+    "reason": "Only U+00A0 (no-break space), which is Unicode White_Space"
+  },
+  {
+    "input": "　",
+    "expected": "reject",
+    "reason": "Only U+3000 (ideographic space), which is Unicode White_Space"
+  },
+  {
+    "input": "    　﻿ ",
+    "expected": "reject",
+    "reason": "A mix of trimmed characters, including the line and paragraph separators"
+  },
+  {
+    "input": "  Phone X  ",
+    "expected": "accept",
+    "reason": "Text left after trimming the spaces"
+  },
+  {
+    "input": "　Phone　",
+    "expected": "accept",
+    "reason": "Text left after trimming U+3000 at both ends"
+  },
+  {
+    "input": "﻿Great battery ",
+    "expected": "accept",
+    "reason": "Text left after trimming U+FEFF and U+00A0"
+  },
+  {
+    "input": "\u0085Good\u0085",
+    "expected": "accept",
+    "reason": "Text left after trimming U+0085"
+  },
+  {
+    "field": "email",
+    "input": " \t ﻿ ",
+    "expected": "reject",
+    "reason": "An email made only of trimmed characters is blank"
+  },
+  {
+    "field": "email",
+    "input": "　ravi@example.com﻿",
+    "expected": "accept",
+    "reason": "A correctly shaped email once the edges are trimmed"
+  }
+]
