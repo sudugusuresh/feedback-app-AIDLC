@@ -8,7 +8,7 @@
 - **Scope**: classic
 - **Start Date**: 2026-12-24T04:46:17Z
 - **Question Id**: db0404ce
-- **State Version**: 8
+- **State Version**: 9
 - **Active Agent**: aidlc-architect-agent
 - **Worktree Path**:
 - **Bolt Refs**:
@@ -45,6 +45,12 @@
 - **Construction Execution**: serial
 
 - **Construction Verification Command**: bash scripts/verify.sh
+
+- **Unit Ownership**: team
+
+- **Home Location**: https://github.com/sudugusuresh/feedback-app-AIDLC.git
+
+- **Skeleton Stance**: off
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
