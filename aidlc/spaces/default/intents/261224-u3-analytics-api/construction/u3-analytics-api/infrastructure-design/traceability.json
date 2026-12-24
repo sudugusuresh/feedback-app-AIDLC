@@ -1,0 +1,272 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-analytics-api",
+  "upstream_ids": [
+    "NFR6.1",
+    "NFR6.6",
+    "NFR6.3",
+    "NFR6.5",
+    "NFR3.1",
+    "NFR6.2",
+    "NFR4.6",
+    "NFR4.3",
+    "NFR1.1",
+    "NFR1.7",
+    "NFR2.1",
+    "NFR2.3",
+    "NFR3.6",
+    "NFR4.4",
+    "NFR9.13",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.6",
+    "NFR2.2",
+    "NFR3.2",
+    "NFR3.5",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR6.4",
+    "NFR6.7",
+    "NFR6.9",
+    "NFR6.8",
+    "NFR9.1",
+    "NFR9.9",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.7",
+    "NFR9.5",
+    "NFR9.8",
+    "NFR9.6",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.5",
+    "NFR5.1",
+    "NFR8.1",
+    "NFR10.1",
+    "NFR10.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Sizing row (10,000 rows, under 1 s); monitoring-design SLIs"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "infrastructure-specification: MySQL service row (time limits, 127.0.0.1 host); monitoring-design SLIs"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "infrastructure-specification: MySQL service row (one connection per request, limits)"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "cicd-pipeline: Test stage runs the timing tests with their data"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "cicd-pipeline: Test stage (timing tests in the normal suite)"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "infrastructure-specification: Environments row (own _test database); cicd-pipeline Test stage"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Configuration row (.env only)"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "infrastructure-specification: Shared Infrastructure (shared/schema.sql read only); cicd-pipeline Shared folder check"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Networking row (CORS_ORIGINS)"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR3.6",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "infrastructure-specification: Environments row; cicd-pipeline Test stage guard"
+    },
+    {
+      "id": "NFR9.13",
+      "status": "OK",
+      "target": "monitoring-design: Logs & Tracing (console output)"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "infrastructure-specification: Configuration row; cicd-pipeline Secrets check"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "monitoring-design: Logs & Tracing (class and code only)"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "infrastructure-specification: Compute model and Networking rows (127.0.0.1:8001)"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "infrastructure-specification: Shared Infrastructure (U3 only reads); cicd-pipeline Test stage"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "infrastructure-specification: Compute model row (one worker)"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "infrastructure-specification: Storage row (no storage of its own)"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "infrastructure-specification: Sizing row (one connection per request in flight)"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "infrastructure-specification: MySQL service notes (starts without MySQL)"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.7",
+      "status": "OK",
+      "target": "infrastructure-specification: MySQL service notes (recovers on its own)"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.8",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR9.6",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "cicd-pipeline: Test stage"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "cicd-pipeline: Test stage (coverage reported, no minimum)"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "cicd-pipeline: Install stage (pins match Unit 2)"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "cicd-pipeline: Deployment (README start command)"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "infrastructure-specification: MySQL service row (feedback table from shared/schema.sql, created_at DATETIME(6) in UTC)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "cicd-pipeline: Format and Lint stages"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "N/A",
+      "target": "application behaviour designed in nfr-design/; it needs no infrastructure"
+    }
+  ]
+}
