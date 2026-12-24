@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "unit": "u3-analytics-api",
+  "intent_uuid": "01a2a65f-0e3c-7e92-9869-12b6bb4a5e92",
+  "owner": "default",
+  "taken_by": "Dev Two",
+  "generation": 1,
+  "nonce": "5ccd23dd-137a-4957-994f-fd8f7e4d1ece",
+  "base_oid": "896a3dd11f30320d944fcf6771d533f0b17130ea",
+  "integration_ref": "refs/aidlc/home/bb4a5e92/1c5d639414f8/plan",
+  "predecessor_oid": null
+}
