@@ -192,3 +192,129 @@ them). The test tables are recreated automatically on the next test run.
   `TrustedHostMiddleware` for `127.0.0.1` and `localhost`).
 - There is no login. Only the browser origins in `CORS_ORIGINS` may call the API, and the API
   accepts only `application/json` bodies.
+
+## U3: Feedback Analytics API (`analytics-api/`, port 8001)
+
+A read-only FastAPI app with three endpoints: `GET /api/analytics/products`,
+`GET /api/analytics/overall` and `GET /api/analytics/feedback?filter=recent|high|low`. It only
+reads the `feedback` table that the submission API writes. It never sends anything but
+`SELECT` statements (plus one statement that sets the session's lock-wait limits), and it never
+reads or returns the email column.
+
+### Prerequisites
+
+- MySQL is running, and the submission API's create-schema command
+  (`.venv/Scripts/python -m app.create_schema` in `submission-api/`, step 4 above) has built
+  the `feedback` table in your `<dev_database>`. The analytics API never creates or changes
+  that table.
+- Python 3.12 or newer.
+
+### Its own test database
+
+The analytics API needs its **own** test database, separate from the submission API's. Each
+unit's test run drops and recreates the `feedback` table in its test database, so two units
+must never share one. If you did not create it in step 1 above, run this once in your MySQL
+client, with your own name in place of the placeholder (it must end in `_test`):
+
+```sql
+CREATE DATABASE IF NOT EXISTS <u3_test_database> CHARACTER SET utf8mb4;
+```
+
+### Settings
+
+```bash
+cd analytics-api
+cp .env.example .env
+```
+
+Open `analytics-api/.env` and fill in your MySQL port, user and password, your
+`<dev_database>` as `MYSQL_DATABASE` (the **same** database as `MYSQL_DATABASE` in
+`submission-api/.env`, or the dashboard stays empty) and your `<u3_test_database>` as
+`MYSQL_TEST_DATABASE`.
+
+- Keep `MYSQL_HOST=127.0.0.1` rather than `localhost`. `127.0.0.1` needs no name lookup and
+  gives exactly one address, so an unreachable database is reported within the 5-second
+  connect limit. `localhost` can give two addresses (`::1` and `127.0.0.1`), each with its own
+  5-second wait, so a down database can take twice as long to report.
+- Write the password in single quotes, as for the submission API. Values are used exactly as
+  written; `${...}` is never expanded.
+- `CORS_ORIGINS` is a comma-separated list of exact browser origins, `http://localhost:3000` by
+  default. Each entry must be a plain origin (`http` or `https`, a host and an optional port,
+  with no path or trailing slash); `*` is refused.
+- `LOG_LEVEL` (optional) sets the level of the `analytics_api` logger: `CRITICAL`, `ERROR`,
+  `WARNING`, `INFO` or `DEBUG` (any letter case); the default is `INFO`.
+- The app refuses to start when a setting is missing or invalid. The last line of the error
+  names the setting, never its value.
+- `.env` is ignored by git. Never commit it. `.env.example` holds placeholders only.
+
+### Install
+
+From `analytics-api/`:
+
+```bash
+py -3.12 -m venv .venv              # macOS or Linux: python3.12 -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # macOS or Linux: .venv/bin/python
+```
+
+`requirements.txt` pins every package to the same versions as `submission-api/requirements.txt`.
+The direct dependencies are listed in `requirements.in`.
+
+### Start
+
+From `analytics-api/`:
+
+```bash
+.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+```
+
+The API listens on `127.0.0.1` only. It does not connect to MySQL at start, so it starts even
+when the database is down; each request opens its own connection. The console shows one line
+with the allowed CORS origins and uvicorn's access line for each request, for example
+`127.0.0.1:52344 - "GET /api/analytics/feedback?filter=high HTTP/1.1" 200`. A 500 or 503
+answer adds one `ERROR` line with the error type and MySQL code only.
+
+### Quick check
+
+In a second terminal:
+
+```bash
+curl -i http://127.0.0.1:8001/api/analytics/overall
+```
+
+It answers `200` with `{"average_rating": ..., "total_count": ...}`; `average_rating` is
+`null` when there is no feedback yet. If MySQL is down it answers `503` with
+`{"message":"Could not load the overall rating.","errors":[]}`.
+
+### Tests and checks
+
+The tests use only the database named by `MYSQL_TEST_DATABASE`. Before touching any database,
+the run stops with an error if that name does not end in `_test` or equals `MYSQL_DATABASE`
+(ignoring letter case). Each run then drops and recreates the `feedback` table in the test
+database from `shared/schema.sql`. The suite includes timing tests with 10,000 rows and
+failure tests that each wait a few seconds, so a full run takes about a minute.
+
+From the repository root:
+
+```bash
+# all tests, with a coverage report (there is no coverage minimum)
+analytics-api/.venv/Scripts/python -m pytest analytics-api/tests --cov=app --cov-report=term
+
+# unit tests only (no database needed)
+analytics-api/.venv/Scripts/python -m pytest analytics-api/tests/test_settings.py analytics-api/tests/test_analytics.py -q
+
+# format and lint checks
+analytics-api/.venv/Scripts/python -m black --check analytics-api
+analytics-api/.venv/Scripts/python -m ruff check analytics-api
+```
+
+Before every pull request, also check that `git check-ignore analytics-api/.env` succeeds and
+that `git diff --stat -- shared submission-api` is empty. To fix formatting and simple lint
+findings, run `black .` and `ruff check --fix .` from `analytics-api/` with its virtual
+environment.
+
+### Security notes
+
+- The MySQL admin account in `.env` is for local development only. The analytics API is kept
+  read-only by its code alone. Before it is ever hosted, give it a MySQL user that holds only
+  `SELECT` on the `feedback` table; the app works with such a user unchanged.
+- There is no login. Only the browser origins in `CORS_ORIGINS` can read the answers.

@@ -1,0 +1,29 @@
+# Tool configuration only: Black, Ruff, pytest and coverage (tech-stack-decisions.md).
+# Dependencies live in requirements.in (direct) and requirements.txt (all pinned).
+# The Black and Ruff settings are the same as Unit 2's (submission-api/pyproject.toml).
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency markers are meant to be used as parameter defaults.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+
+# Coverage is reported only; there is no fail_under (NFR4.2, team Testing Posture).
+[tool.coverage.report]
+show_missing = true
