@@ -28,3 +28,13 @@ aidlc/diagnostics/
 .aidlc/base-source-listing.tsv
 .claude/settings.local.json
 # END AI-DLC:gitignore
+
+# Feedback app: local secrets and Python build files (never commit .env)
+.env
+**/.env
+.venv/
+**/.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/

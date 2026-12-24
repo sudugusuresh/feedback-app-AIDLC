@@ -1,0 +1,87 @@
+[
+  {
+    "input": "ravi@example.com",
+    "expected": "accept",
+    "reason": "A plain address"
+  },
+  {
+    "input": "Ravi.K+test@Example.CO.IN",
+    "expected": "accept",
+    "reason": "Mixed case, a dot and a plus in the local part, and a two-level domain"
+  },
+  {
+    "input": "first_last%tag-x@my-site123.example.org",
+    "expected": "accept",
+    "reason": "Underscore, percent and hyphen in the local part; hyphen and digits in the domain"
+  },
+  {
+    "input": "a@b.co",
+    "expected": "accept",
+    "reason": "The shortest shape: one character, @, a domain with a two-letter ending"
+  },
+  {
+    "input": "bob@",
+    "expected": "reject",
+    "reason": "No domain after the @"
+  },
+  {
+    "input": "bob.example.com",
+    "expected": "reject",
+    "reason": "No @"
+  },
+  {
+    "input": "a b@c.com",
+    "expected": "reject",
+    "reason": "A space inside the address"
+  },
+  {
+    "input": "ravi@example",
+    "expected": "reject",
+    "reason": "The domain has no dot"
+  },
+  {
+    "input": "a@b@c.com",
+    "expected": "reject",
+    "reason": "More than one @"
+  },
+  {
+    "input": "o'brien@example.com",
+    "expected": "reject",
+    "reason": "An apostrophe is not allowed before the @"
+  },
+  {
+    "input": "ravi@example.c0m",
+    "expected": "reject",
+    "reason": "The part after the last dot must be letters only"
+  },
+  {
+    "input": "ravi@example.com1",
+    "expected": "reject",
+    "reason": "The part after the last dot must be letters only, and nothing may follow the address"
+  },
+  {
+    "input": "ravi@example.c",
+    "expected": "reject",
+    "reason": "The part after the last dot must have at least two letters"
+  },
+  {
+    "input": "josé@exemplo.com",
+    "expected": "reject",
+    "reason": "é is not an English letter A to Z"
+  },
+  {
+    "input": "ſam@example.com",
+    "expected": "reject",
+    "reason": "The long s (U+017F) is not a letter, even though it folds to s"
+  },
+  {
+    "input": "ravi@example.coK",
+    "expected": "reject",
+    "reason": "The Kelvin sign (U+212A) is not a letter, even though it folds to k"
+  },
+  {
+    "input": "<ravi@example.com>",
+    "expected": "reject",
+    "reason": "The whole value must be the address, with nothing before or after it"
+  }
+]

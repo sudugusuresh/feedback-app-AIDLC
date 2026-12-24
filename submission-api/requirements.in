@@ -1,0 +1,13 @@
+# Direct dependencies of the Feedback Submission API (tech-stack-decisions.md).
+# requirements.txt is generated from this file with `pip freeze` and pins every
+# package, direct and indirect, with ==. Install with: pip install -r requirements.txt
+fastapi
+uvicorn
+pymysql
+cryptography
+python-dotenv
+pytest
+pytest-cov
+httpx
+black
+ruff
