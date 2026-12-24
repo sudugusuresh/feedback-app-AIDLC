@@ -1,0 +1,302 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-analytics-api",
+  "upstream_ids": [
+    "NFR6.1",
+    "NFR6.2",
+    "NFR6.3",
+    "NFR3.4",
+    "NFR6.4",
+    "NFR6.5",
+    "NFR6.6",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR1.7",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.5",
+    "NFR3.6",
+    "NFR4.4",
+    "NFR6.7",
+    "NFR6.8",
+    "NFR6.9",
+    "NFR9.1",
+    "NFR9.2",
+    "NFR9.3",
+    "NFR9.4",
+    "NFR9.5",
+    "NFR9.6",
+    "NFR9.7",
+    "NFR9.8",
+    "NFR9.9",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR5.1",
+    "NFR8.1",
+    "NFR9.10",
+    "NFR9.11",
+    "NFR9.12",
+    "NFR9.13",
+    "NFR9.14",
+    "NFR10.1",
+    "NFR10.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "performance-design.md: Timing test, Time budgets"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "performance-design.md: Timing test data (10,000 rows, 50 products, all ratings, ties)"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "performance-design.md: One connection, one statement per request; security-design.md: exact statement checks"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "security-design.md: Read-only proof (capture at Connection.query)"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "performance-design.md: feedback SELECT with LIMIT 10"
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "reliability-design.md: Connection life cycle; .env.example host 127.0.0.1"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "reliability-design.md: Stub servers with reached-step checks; performance-design.md: Time budgets, Slow failure tests (Q1 = A)"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "security-design.md: Controls, secrets in git"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "security-design.md: Controls, .gitignore excludes analytics-api/.env"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "security-design.md: Controls, interpolate=False and value-free SettingsError"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "observability-design.md: Logging lines; security-design.md: Controls"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "observability-design.md: uvicorn access log kept"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "security-design.md: Controls, start command 127.0.0.1:8001"
+    },
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "logical-components.md: Module layout; security-design.md: Controls"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "security-design.md: CORSMiddleware settings and plain-origin pattern"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "security-design.md: error middleware inside CORSMiddleware"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "security-design.md: unconfigured Origin gets no allow header"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "performance-design.md: fixed ORDER BY strings; security-design.md: SQL injection control"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "security-design.md: fixed error messages"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "security-design.md: text returned as stored"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "logical-components.md: models.py; security-design.md: email exposure control"
+    },
+    {
+      "id": "NFR3.6",
+      "status": "OK",
+      "target": "security-design.md: docs, redoc and openapi turned off"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "logical-components.md: tests/conftest.py guard; Shared resources"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "scalability-design.md: Process model"
+    },
+    {
+      "id": "NFR6.8",
+      "status": "OK",
+      "target": "scalability-design.md: Connections; reliability-design.md: Connection closed exactly once"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "OK",
+      "target": "scalability-design.md: State"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "reliability-design.md: Connection life cycle, nothing at start"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "reliability-design.md: Error mapping; stub and lock-wait tests"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "reliability-design.md: Error mapping; missing-table test"
+    },
+    {
+      "id": "NFR9.4",
+      "status": "OK",
+      "target": "reliability-design.md: Error mapping, endpoint messages"
+    },
+    {
+      "id": "NFR9.5",
+      "status": "OK",
+      "target": "reliability-design.md: answer built only after the read"
+    },
+    {
+      "id": "NFR9.6",
+      "status": "OK",
+      "target": "reliability-design.md: empty table is 200"
+    },
+    {
+      "id": "NFR9.7",
+      "status": "OK",
+      "target": "reliability-design.md: recovery test, no restart"
+    },
+    {
+      "id": "NFR9.8",
+      "status": "OK",
+      "target": "reliability-design.md: no retry, no circuit breaker"
+    },
+    {
+      "id": "NFR9.9",
+      "status": "OK",
+      "target": "reliability-design.md: one statement per endpoint"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "logical-components.md: Build, test and run files (test suite); reliability-design.md and security-design.md test designs"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "logical-components.md: pytest-cov with no fail_under"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "logical-components.md: conftest guard, recreate once per run, empty before each test"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "logical-components.md: requirements.in and requirements.txt pinned to Unit 2's versions"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "performance-design.md: Timing tests in tests/test_timing.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "logical-components.md: root README U3 section"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "logical-components.md: analytics.format_created_at"
+    },
+    {
+      "id": "NFR9.10",
+      "status": "OK",
+      "target": "observability-design.md: Logging, 500 and 503 line"
+    },
+    {
+      "id": "NFR9.11",
+      "status": "OK",
+      "target": "observability-design.md: Logging, 4xx line"
+    },
+    {
+      "id": "NFR9.12",
+      "status": "OK",
+      "target": "observability-design.md: Logging, uvicorn access log"
+    },
+    {
+      "id": "NFR9.13",
+      "status": "OK",
+      "target": "observability-design.md: Refused start; security-design.md: value-free SettingsError"
+    },
+    {
+      "id": "NFR9.14",
+      "status": "OK",
+      "target": "observability-design.md: Logging, analytics_api logger and LOG_LEVEL"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "logical-components.md: Black and Ruff in pyproject.toml"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "logical-components.md: naming, type hints and Pydantic models"
+    }
+  ]
+}

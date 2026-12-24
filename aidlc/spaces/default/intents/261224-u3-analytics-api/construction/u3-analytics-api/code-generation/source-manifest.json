@@ -1,0 +1,73 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-analytics-api",
+  "version": 1,
+  "writes": [
+    {
+      "path": "analytics-api/.env.example"
+    },
+    {
+      "path": "analytics-api/app/__init__.py"
+    },
+    {
+      "path": "analytics-api/app/analytics.py"
+    },
+    {
+      "path": "analytics-api/app/errors.py"
+    },
+    {
+      "path": "analytics-api/app/main.py"
+    },
+    {
+      "path": "analytics-api/app/models.py"
+    },
+    {
+      "path": "analytics-api/app/settings.py"
+    },
+    {
+      "path": "analytics-api/app/storage.py"
+    },
+    {
+      "path": "analytics-api/pyproject.toml"
+    },
+    {
+      "path": "analytics-api/requirements.in"
+    },
+    {
+      "path": "analytics-api/requirements.txt"
+    },
+    {
+      "path": "analytics-api/tests/__init__.py"
+    },
+    {
+      "path": "analytics-api/tests/conftest.py"
+    },
+    {
+      "path": "analytics-api/tests/stubs.py"
+    },
+    {
+      "path": "analytics-api/tests/test_analytics.py"
+    },
+    {
+      "path": "analytics-api/tests/test_api.py"
+    },
+    {
+      "path": "analytics-api/tests/test_guard.py"
+    },
+    {
+      "path": "analytics-api/tests/test_readonly.py"
+    },
+    {
+      "path": "analytics-api/tests/test_settings.py"
+    },
+    {
+      "path": "analytics-api/tests/test_storage.py"
+    },
+    {
+      "path": "analytics-api/tests/test_timing.py"
+    },
+    {
+      "path": "README.md"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Direct dependencies of the Feedback Analytics API (tech-stack-decisions.md).
+# requirements.txt pins every package, direct and indirect, with ==, using exactly the
+# versions in submission-api/requirements.txt (NFR4.5). Install with:
+#   pip install -r requirements.txt
+fastapi
+uvicorn
+pymysql
+cryptography
+python-dotenv
+pytest
+pytest-cov
+httpx
+black
+ruff
