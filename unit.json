@@ -9,5 +9,63 @@
   "nonce": "2489b1a6-5d6c-47f5-873e-a654f1e66745",
   "base_oid": "896a3dd11f30320d944fcf6771d533f0b17130ea",
   "integration_ref": "refs/aidlc/home/bb4a5e92/1c5d639414f8/plan",
-  "predecessor_oid": null
+  "predecessor_oid": "964228d3059ff82082de421e5285ad2a233460f0",
+  "result": {
+    "by": "Dev One",
+    "repos": [
+      {
+        "repo": ".",
+        "branch": "u2-submission-api",
+        "base": "d37eee54b65a4b34649145efb4e95dbe8781f618",
+        "heads": [
+          "46b552abd03d0fe80cc0c4bd0ca05d7d6520144b"
+        ],
+        "paths": {
+          ".gitignore": "7d281c7bdacacd64fcc3304b27e501c9ebb6add4",
+          "README.md": "02b77602400cdec2bceb012863ec1ec80e0a9cb5",
+          "scripts/verify.sh": "73a40d777d45c3d80171c79f39fefaa520dfd48a",
+          "shared/examples/README.md": "dc89cd142512b5483e0107bf4a8e1444b2f3bab8",
+          "shared/examples/email-format.json": "3106aaf80773bf855b671fcec13a26b384acf8ce",
+          "shared/examples/email-in-text.json": "52256110bdab09ff5387ee3fb7a26827832b9e64",
+          "shared/examples/length.json": "b8f6dbdf18be6d3fe6fde640a302257357a17a01",
+          "shared/examples/trimming.json": "876295a2d80f82da0aa8e3b851182c14e93d4abe",
+          "shared/schema.sql": "be223b1f6ed08252c2ce7d17d07482b18f27da1c",
+          "submission-api/.env.example": "1f7b4983bfebce4a8055f362b6bad644313ef1ab",
+          "submission-api/app/__init__.py": "2cef5288fbea8e3ef0a7c708efcbad76f39b9bfd",
+          "submission-api/app/clock.py": "9aac035e85f5afd2bdf9708f3db19b561f6a3a2e",
+          "submission-api/app/create_schema.py": "b88cc977d1a3611e8ca3ecff485f554ca2909e76",
+          "submission-api/app/errors.py": "351fe1a3f9d944f40e6ffd15a13725ca9a1d2e27",
+          "submission-api/app/main.py": "bee6126b9275cd614151a13a1624f02af8c0092f",
+          "submission-api/app/settings.py": "ec7fe72a0df67fd798203f0e02012df714822071",
+          "submission-api/app/storage.py": "ede97acfbb7b5dcc707a2b2e814a0269bf3b8f99",
+          "submission-api/app/validation.py": "94223153a686e77ef597cdd239315034d924c065",
+          "submission-api/pyproject.toml": "9eed563c407a29592e1a1ea6297af06e5db93efc",
+          "submission-api/requirements.in": "50a0f0d67387405df9165569a821e973bc7793b9",
+          "submission-api/requirements.txt": "8ad2d69b26eaf029ae215fe5a1220927b2b625fc",
+          "submission-api/tests/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "submission-api/tests/conftest.py": "2e40c6efba36b1fddf73fc463bc42a34cba3ba11",
+          "submission-api/tests/test_api.py": "e955368e5109b6fc0b8bcb9c642b2c7c8b078aa1",
+          "submission-api/tests/test_guard.py": "e5b23ef10672eef1da122ebd255a59d7a0a157d2",
+          "submission-api/tests/test_schema.py": "e3350d69dd11ef1cae16bb051a0e191ec4246452",
+          "submission-api/tests/test_settings.py": "478c5e5cd2fcbe905f09f19c49d8eeeb286153d3",
+          "submission-api/tests/test_shared_examples.py": "ece170b1fc116d46a445ce2ae0b9d4547c511236",
+          "submission-api/tests/test_storage.py": "553fa10cff6fb9373e87ade6afec3b74ec73b73a",
+          "submission-api/tests/test_validation.py": "56c84b11e389449b6aad89992478179335482865",
+          "submission-api/tests/test_verify_script.py": "65ea4251003397542fbd5f3f6220ed16fbf0244d"
+        },
+        "patch_id": "5b4ab86da311da49a66ebc79d3fbadda467bea5f"
+      }
+    ],
+    "outputs": [
+      "construction/u2-submission-api/code-generation/code-generation-plan.md",
+      "construction/u2-submission-api/code-generation/code-summary.md",
+      "construction/u2-submission-api/code-generation/traceability.json",
+      "construction/u2-submission-api/code-generation/unit-test-instructions.md",
+      "construction/u2-submission-api/nfr-requirements/performance-requirements.md",
+      "construction/u2-submission-api/nfr-requirements/reliability-requirements.md",
+      "construction/u2-submission-api/nfr-requirements/scalability-requirements.md",
+      "construction/u2-submission-api/nfr-requirements/security-requirements.md",
+      "construction/u2-submission-api/nfr-requirements/traceability.json"
+    ]
+  }
 }
