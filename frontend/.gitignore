@@ -1,0 +1,8 @@
+# Installed packages, the build and the coverage report
+node_modules
+dist
+coverage
+
+# Local settings. `.env` itself is ignored by the root .gitignore; Vite reads these too.
+.env.*
+!.env.example

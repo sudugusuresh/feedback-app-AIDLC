@@ -1,0 +1,42 @@
+/* The shared values of the design. tests/contrast.test.js checks the colours. */
+:root {
+  --color-text: #1f2328;
+  --color-text-muted: #57606a;
+  --color-bg: #ffffff;
+  --color-surface: #f6f8fa;
+  --color-border: #8c959f;
+  --color-primary: #0b5cad;
+  --color-primary-hover: #084a8c;
+  --color-focus: #0b5cad;
+  --color-success: #1a7f37;
+  --color-success-bg: #eaf6ee;
+  --color-error: #b42318;
+  --color-error-bg: #fef3f2;
+  --color-disabled: #6e7781;
+  --color-readonly-bg: #f6f8fa;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-h2: 1.25rem;
+  --font-size-h1: 1.75rem;
+  --font-size-stat: 2rem;
+  --line-height: 1.5;
+  --font-weight-bold: 600;
+
+  --radius: 6px;
+  --border-width: 1px;
+  --border-width-error: 2px;
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 2px;
+  --content-max: 1200px;
+  --form-max: 640px;
+  --target-min: 44px;
+}

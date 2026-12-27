@@ -1,0 +1,8 @@
+.field-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,36 @@
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.feedback-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.feedback-card-product {
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.feedback-card-rating {
+  flex: none;
+}
+
+.feedback-card time {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+/* Line breaks are kept here, not by building HTML. Long words wrap inside the card. */
+.feedback-card-comment {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

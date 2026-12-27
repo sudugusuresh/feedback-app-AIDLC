@@ -1,0 +1,25 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-frontend-ui",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.3", "NFR1.4", "NFR2.1", "NFR2.2", "NFR2.3", "NFR3.1", "NFR3.2", "NFR3.3", "NFR3.4", "NFR3.5", "NFR6.1", "NFR6.2", "NFR6.3", "NFR6.4", "NFR6.5", "NFR6.6"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "security-design.md: only ApiClient calls the APIs, enforced by ESLint" },
+    { "id": "NFR1.2", "status": "OK", "target": "security-design.md: Settings, Git row" },
+    { "id": "NFR1.3", "status": "OK", "target": "security-design.md: Settings, .env.example and README rows" },
+    { "id": "NFR1.4", "status": "OK", "target": "security-design.md: Settings, README row" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design.md: localhost, port 3000 and strict port for dev and preview, with a test" },
+    { "id": "NFR2.2", "status": "OK", "target": "security-design.md: Content-Type only and credentials left out in ApiClient" },
+    { "id": "NFR2.3", "status": "OK", "target": "security-design.md: Settings check called by the Vite configuration" },
+    { "id": "NFR3.1", "status": "OK", "target": "security-design.md: text given to React as text only" },
+    { "id": "NFR3.2", "status": "OK", "target": "security-design.md: API messages given to React as text only" },
+    { "id": "NFR3.3", "status": "OK", "target": "security-design.md: react/no-danger rule and innerHTML search" },
+    { "id": "NFR3.4", "status": "OK", "target": "security-design.md: fixed field list in ApiClient" },
+    { "id": "NFR3.5", "status": "OK", "target": "security-design.md: no-console rule, storage not allowed, browser submit stopped" },
+    { "id": "NFR6.1", "status": "OK", "target": "performance-design.md: one 10-second timer over the whole call" },
+    { "id": "NFR6.2", "status": "OK", "target": "performance-design.md: three requests started in the same step" },
+    { "id": "NFR6.3", "status": "OK", "target": "performance-design.md: separate state per section and current-request check" },
+    { "id": "NFR6.4", "status": "OK", "target": "performance-design.md: sending flag held outside the screen state" },
+    { "id": "NFR6.5", "status": "OK", "target": "performance-design.md: no retry code in ApiClient" },
+    { "id": "NFR6.6", "status": "OK", "target": "performance-design.md: waiting state set in the same step as the request" }
+  ]
+}

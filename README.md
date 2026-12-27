@@ -7,7 +7,7 @@ three parts in one repository:
 |--------|------|--------|
 | `submission-api/` | Feedback Submission API (FastAPI, port 8000): `POST /api/feedback` | built |
 | `analytics-api/` | Feedback Analytics API (FastAPI, port 8001) | not built yet |
-| `frontend/` | React UI | not built yet |
+| `frontend/` | React UI (port 3000): the feedback form and the analytics page | built |
 | `shared/` | `schema.sql` (the `feedback` table) and `examples/` (validation examples) | built |
 
 Everything runs on your own machine. Nothing is deployed anywhere.
@@ -318,3 +318,149 @@ environment.
   read-only by its code alone. Before it is ever hosted, give it a MySQL user that holds only
   `SELECT` on the `feedback` table; the app works with such a user unchanged.
 - There is no login. Only the browser origins in `CORS_ORIGINS` can read the answers.
+
+## U1: React UI (`frontend/`, port 3000)
+
+Two pages: "Give feedback" (`/feedback`) sends a feedback to the submission API, and
+"Analytics" (`/analytics`) shows what the analytics API returns. The UI talks only to these two
+APIs, never to the database.
+
+### Prerequisites
+
+- **Node.js 22.22 or newer in version 22, any version 24, or version 26 and newer**
+  (`^22.22.0 || ^24.0.0 || >=26.0.0`). `node --version` shows yours.
+- To use the pages, both APIs must be running. The UI's tests need neither the APIs nor a
+  database.
+
+### Install
+
+From the repository root:
+
+```bash
+cd frontend
+npm ci
+```
+
+`npm ci` installs exactly the versions in `package-lock.json`.
+
+### Settings
+
+From `frontend/`:
+
+```bash
+cp .env.example .env
+```
+
+| Setting | Meaning | Value in `.env.example` |
+|---------|---------|-------------------------|
+| `VITE_SUBMISSION_API_URL` | address of the submission API | `http://127.0.0.1:8000` |
+| `VITE_ANALYTICS_API_URL` | address of the analytics API | `http://127.0.0.1:8001` |
+
+- **Warning:** every `VITE_` value ends up in the page, where anyone who opens it can read it.
+  Never put a password or any other secret in `frontend/.env`.
+- Each value is `http` or `https`, a host and an optional port, and nothing after it: no path
+  and no trailing slash. Starting or building the UI stops with an error that names the setting
+  when a value is missing or invalid.
+- Restart the UI after a change, because the settings are read when it starts.
+- `.env` is ignored by git. Never commit it.
+
+### Start
+
+From `frontend/`:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`, **not** `http://127.0.0.1:3000`. The browser treats these as two
+different origins, and the APIs allow only the first one (`CORS_ORIGINS` in each API's `.env`).
+
+The UI always uses port 3000. If the port is already in use, the start stops with an error
+instead of moving to another port, which the APIs would refuse. Known limit: a program that
+holds port 3000 on another local address, such as `127.0.0.1`, may not stop the start.
+
+### Tests
+
+From `frontend/`:
+
+```bash
+npm test                # all tests
+npm run coverage        # all tests, with a coverage report (there is no coverage minimum)
+```
+
+The API calls are replaced in the tests, so no API, database or `frontend/.env` is needed.
+
+### Checks before a pull request
+
+From `frontend/`. A check that fails blocks the merge:
+
+```bash
+npm ci
+npm run format:check    # npm run format fixes what it reports
+npm run lint
+npm run coverage
+npm run build
+npm audit --omit=dev    # packages that reach the browser
+npm audit               # all packages
+```
+
+From the repository root, `git ls-files | grep -E '(^|/)\.env'` must list only `.env.example`
+files, and `git check-ignore frontend/.env` must print the file name.
+
+### Manual accessibility pass
+
+Do this once before the pull request, with the UI and both APIs running, on both pages. Write
+the results in the pull request.
+
+| Check | How | Expected result |
+|-------|-----|-----------------|
+| Keyboard only | Put the mouse aside. Use Tab, Shift+Tab, Enter, Space and the arrow keys | The first Tab shows "Skip to main content". Every link, field, rating, filter and button can be reached and used, the focus ring is always visible, and nothing traps the focus |
+| Screen reader | Windows Narrator or NVDA. Submit the empty form, then a valid one, then change the filter | Labels, field messages, "Submitting…", "Feedback submitted" and list changes such as "Showing 4 feedbacks, High" are read out |
+| 200% and 400% zoom | Browser zoom, in a window about 1280 pixels wide | Text and controls stay usable, the analytics columns stack into one, and nothing scrolls sideways |
+
+## End-to-end check
+
+This check, done by hand, shows that all three parts work together. It uses its own database,
+`<e2e_database>`, which nothing else uses. It never touches your development database or a test
+database. `<e2e_database>` stands for a name you choose; write the real name only in the two
+`.env` files. Install all three parts first, as described above.
+
+**Prepare**
+
+1. In your MySQL client, create the empty database, with your own name in place of the
+   placeholder:
+
+   ```sql
+   CREATE DATABASE IF NOT EXISTS <e2e_database> CHARACTER SET utf8mb4;
+   ```
+
+2. Write down the current `MYSQL_DATABASE` value in `submission-api/.env` and in
+   `analytics-api/.env`, then set both to `<e2e_database>`. The terminals you use must have no
+   `MYSQL_DATABASE` environment variable, because it would win over `.env`: in Git Bash,
+   `printenv MYSQL_DATABASE` must print nothing.
+3. From `submission-api/`, run `.venv/Scripts/python -m app.create_schema`. Its message does not
+   name the database, so check in your MySQL client that `<e2e_database>` now has a `feedback`
+   table and that the table is empty.
+4. Stop both APIs if they are running, then start each one in its own terminal, so that they
+   read the new value. Start the UI in a third terminal with `npm run dev`.
+
+**Check**
+
+5. Open `http://localhost:3000`, not `http://127.0.0.1:3000`, and open the browser's developer
+   tools at the Console tab.
+6. Submit product "Phone X", a valid email such as `check@example.com`, rating 4 and comment
+   "End-to-end check". "Feedback submitted" appears.
+7. Open "Analytics". The first entry under "Recent" is that feedback with rating 4 and no email.
+   The table shows "Phone X" with 1 feedback and the average 4.0.
+8. The browser console shows no CORS error. A 404 for `favicon.ico` is harmless: the UI has no
+   tab icon.
+
+**Before a repeat run**
+
+9. In your MySQL client, first confirm that the selected database is `<e2e_database>`
+   (`SELECT DATABASE();`). Then empty only its `feedback` table: `DELETE FROM feedback;`
+
+**Afterwards**
+
+10. Put both `MYSQL_DATABASE` values back to what you wrote down in step 2, and restart both
+    APIs.
