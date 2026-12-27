@@ -1,6 +1,6 @@
 # Code Summary: u1-frontend-ui
 
-Plan steps 1 to 11 are built on the local branch `u1-frontend-ui`, cut from `main` at 0e93d10. Nothing is committed. **Step 12, the end-to-end check with both real APIs, is not done.**
+All 12 plan steps are done on the local branch `u1-frontend-ui`, cut from `main` at 0e93d10. Nothing is committed. The end-to-end check with both real APIs ran on 2026-12-27; see "End-to-end check" below.
 
 ## Files created or modified
 
@@ -49,20 +49,31 @@ Not covered: `main.jsx`, and one second-barrier branch in `FeedbackForm.jsx`. Th
 | 8 and 9 package audits | pass: 0 known problems |
 | 10 and 11 `.env` files and ignore rules | pass |
 | 12 searches A, B, C | pass; B finds 5 lines, all of them tests that prove a rule |
-| 12 search D, real password and database names | **not run**: the API `.env` files were not filled in |
+| 12 search D, real password and database names | pass: nothing in `frontend/` or `README.md`, for the end-to-end database and the restored values |
 | 13 README reading | the developer's search of the new sections found no MySQL detail |
 | 14 other folders unchanged | pass |
 | Hand check 3, port 3000 held on `::1` | pass: the start stops with an error |
 | Port 3000 held on `127.0.0.1` | the UI starts: the recorded known limit |
 
+## End-to-end check
+
+It ran with the real UI, both real APIs and the separate, empty `<e2e_database>`. Both `MYSQL_DATABASE` values were restored afterwards.
+
+| Criterion | Evidence |
+|-----------|----------|
+| AC4.1.1 submit | four submissions from the browser were answered 201, and the first three rows were read back from the table |
+| AC4.1.2 dashboard | the browser loaded all three sections and all three filters, each answered 200. With three feedbacks the API returned an average of 4.3, the newest first and no email |
+| AC4.1.3 CORS | the browser's preflight requests were answered 200 and the submissions after them succeeded |
+
+- The person tested by hand and reported "all operations working fine". They did not report the banner, the dashboard figures or the console one by one.
+- They used their own products and comments instead of "Phone X" and "End-to-end check".
+
 ## Not executed
 
 | Check | Reason |
 |-------|--------|
-| End-to-end check (AC4.1.1 to AC4.1.3) | needs the person's MySQL details and both APIs running. CORS and real API answers are therefore untested |
 | Keyboard-only, screen reader and zoom passes | done by hand by a person |
 | Fresh-clone format check | needs the first commit |
-| Search D | needs the filled-in API `.env` files |
 | `npm run preview` | not started; its settings are tested in `viteConfig.test.js` |
 
 The developer also tried the UI in headless Edge against two stand-in APIs, and fixed two small defects in the rating field. This does not replace the checks above.
@@ -78,6 +89,7 @@ The developer also tried the UI in headless Edge against two stand-in APIs, and 
 
 ## Known points
 
+- **Open defect:** the UI's dev server reloads the page when a file in `frontend/coverage/` changes, which can clear a half-filled form. Seen at least 8 times during the end-to-end check. The fix is to ignore that folder in `vite.config.js`.
 - The browser asks for `favicon.ico` and gets a 404. The design has no icon.
 - npm warns that ESLint 9 is no longer supported. Moving to 10 waits for the React plugin, as agreed.
 - The `analytics-api/` row of the root README still says "not built yet". It is left for the lead.

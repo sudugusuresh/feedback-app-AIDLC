@@ -111,7 +111,7 @@ Tests are kept in `frontend/tests/`, apart from the application code, so the two
   - A UI section: Node.js range, install, settings with the `VITE_` warning, start, "open `http://localhost:3000`, not `http://127.0.0.1:3000`", tests, checks before the pull request, and the manual accessibility pass with its expected results.
   - An end-to-end section: the ten steps of `functional-spec.md`, Workflow 5, with `<e2e_database>`.
   - *Stories: US4.1.*
-- [ ] **Step 12: End-to-end check with both real APIs.** Done in the main conversation with the person after the build, because it needs their MySQL details. They type any password into the two API `.env` files themselves. It follows the README steps, and both `MYSQL_DATABASE` values are restored afterwards.
+- [x] **Step 12: End-to-end check with both real APIs.** Done in the main conversation with the person after the build, because it needs their MySQL details. They type any password into the two API `.env` files themselves. It follows the README steps, and both `MYSQL_DATABASE` values are restored afterwards.
   - *Stories: US4.1 (AC4.1.1 to AC4.1.3).*
 
 ## Not part of this plan
