@@ -1,0 +1,26 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--color-surface);
+  font-weight: var(--font-weight-bold);
+}
+
+.table td {
+  overflow-wrap: anywhere;
+}
+
+.table .is-number {
+  text-align: right;
+  white-space: nowrap;
+}

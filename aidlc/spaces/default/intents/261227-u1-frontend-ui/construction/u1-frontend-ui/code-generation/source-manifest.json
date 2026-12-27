@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-frontend-ui",
+  "version": 1,
+  "writes": [
+    { "path": "README.md" },
+    { "path": "frontend/.env.example" },
+    { "path": "frontend/.gitattributes" },
+    { "path": "frontend/.gitignore" },
+    { "path": "frontend/.prettierignore" },
+    { "path": "frontend/.prettierrc.json" },
+    { "path": "frontend/config/" },
+    { "path": "frontend/eslint.config.js" },
+    { "path": "frontend/index.html" },
+    { "path": "frontend/package-lock.json" },
+    { "path": "frontend/package.json" },
+    { "path": "frontend/src/" },
+    { "path": "frontend/tests/" },
+    { "path": "frontend/vite.config.js" },
+    { "path": "frontend/vitest.config.js" }
+  ]
+}

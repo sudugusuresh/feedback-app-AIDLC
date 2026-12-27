@@ -1,0 +1,70 @@
+.choice-group legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* The whole label is the click area. */
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  column-gap: var(--space-2);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  cursor: inherit;
+}
+
+.choice:hover input {
+  border-color: var(--color-text);
+}
+
+/* The filled dot is a thick border, so it also shows in high contrast mode. */
+.choice input:checked {
+  border: 0.375rem solid var(--color-primary);
+}
+
+.choice.is-selected {
+  font-weight: var(--font-weight-bold);
+}
+
+.choice-caption {
+  grid-column: 1 / -1;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: normal;
+}
+
+.choice-group.is-busy .choice {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.choice-group.is-busy .choice input,
+.choice-group.is-busy .choice:hover input {
+  border-color: var(--color-disabled);
+  background: var(--color-readonly-bg);
+}
+
+.choice-group .field-message {
+  margin-top: var(--space-2);
+}
